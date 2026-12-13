@@ -51,7 +51,7 @@
          </StackPane>
          <StackPane fx:id="card4" translateX="267.0" scaleX="0.75" scaleY="0.75" maxHeight="-Infinity" maxWidth="-Infinity">
             <ImageView fitHeight="320.0" fitWidth="220.0" preserveRatio="true">
-               <image><Image url="@images/sam_loc.png" /></image>
+               <image><Image url="@images/day_thung.png" /></image>
                <clip><Rectangle width="152.0" height="320.0" arcWidth="36.0" arcHeight="36.0" /></clip>
             </ImageView>
          </StackPane>

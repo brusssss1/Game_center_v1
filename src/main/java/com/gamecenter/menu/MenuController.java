@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -19,14 +20,14 @@ import javafx.util.Duration;
 
 /** Màn hình chọn game: băng chuyền 5 thẻ, ← → để chọn, Enter / click thẻ giữa để chơi. */
 public class MenuController {
-    private static final int CHESS = 2;
+    private static final int CARO = 0, CHESS = 2, DAY_THUNG = 4;
 
     @FXML private StackPane card0, card1, card2, card3, card4;
     @FXML private Circle dot0, dot1, dot2, dot3, dot4;
     @FXML private Label gameName;
 
     // Thứ tự phải khớp với card0 -> card4 trong menu.fxml
-    private final String[] names = {"CỜ CARO", "FLAPPY BIRD", "CỜ VUA", "RẮN SĂN MỒI", "SÂM LỐC"};
+    private final String[] names = {"CỜ CARO", "FLAPPY BIRD", "CỜ VUA", "RẮN SĂN MỒI", "ĐẨY THÙNG"};
 
     // 5 vị trí trên màn hình, từ trái sang phải
     private final double[] slotX = {-266, -144, 0, 144, 267};
@@ -107,7 +108,11 @@ public class MenuController {
     }
 
     private void openGame(int index) {
-        if (index == CHESS) {
+        if (index == CARO) {
+            openWindow("/com/gamecenter/caro/caro.fxml", "Cờ caro", Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        } else if (index == DAY_THUNG) {
+            openWindow("/com/gamecenter/daythung/daythung.fxml", "Đẩy thùng", Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        } else if (index == CHESS) {
             openWindow("/com/gamecenter/covua/banco.fxml", "Cờ vua", 600, 600);
         } else {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
