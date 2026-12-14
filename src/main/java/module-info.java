@@ -1,3 +1,4 @@
+
 module com.gamecenter {
     requires javafx.controls;
     requires javafx.fxml;
@@ -7,5 +8,6 @@ module com.gamecenter {
     opens com.gamecenter.covua.ui to javafx.fxml;
     opens com.gamecenter.caro to javafx.fxml;
     opens com.gamecenter.daythung to javafx.fxml;
+    opens com.gamecenter.flappybird.tuongtac to javafx.fxml;
     exports com.gamecenter;
 }

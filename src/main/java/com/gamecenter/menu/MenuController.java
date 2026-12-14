@@ -17,10 +17,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+/** */
 
 /** Màn hình chọn game: băng chuyền 5 thẻ, ← → để chọn, Enter / click thẻ giữa để chơi. */
 public class MenuController {
-    private static final int CARO = 0, CHESS = 2, DAY_THUNG = 4;
+    private static final int CARO = 0,FLAPPY = 1, CHESS = 2, DAY_THUNG = 4;
 
     @FXML private StackPane card0, card1, card2, card3, card4;
     @FXML private Circle dot0, dot1, dot2, dot3, dot4;
@@ -114,6 +115,8 @@ public class MenuController {
             openWindow("/com/gamecenter/daythung/daythung.fxml", "Đẩy thùng", Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
         } else if (index == CHESS) {
             openWindow("/com/gamecenter/covua/banco.fxml", "Cờ vua", 600, 600);
+        } else if (index == FLAPPY) {
+            openWindow("/com/gamecenter/flappybird/flappybird.fxml", "Flappy Bird", 400, 600);
         } else {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText(names[index]);
