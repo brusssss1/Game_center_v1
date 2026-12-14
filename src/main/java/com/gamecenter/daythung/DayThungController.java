@@ -65,6 +65,13 @@ public class DayThungController {
             if (scene == null) return;
             // Bắt phím ở mức Scene (filter) để nút/ô chọn không "nuốt" phím mũi tên
             scene.addEventFilter(KeyEvent.KEY_PRESSED, this::onKey);
+            // ChoiceBox mở danh sách khi NHẢ phím ↓, nên chặn cả KEY_RELEASED của phím điều khiển
+            scene.addEventFilter(KeyEvent.KEY_RELEASED, e -> {
+                switch (e.getCode()) {
+                    case UP, DOWN, LEFT, RIGHT, W, A, S, D -> e.consume();
+                    default -> { }
+                }
+            });
             scene.windowProperty().addListener((o2, w, win) -> {
                 if (win != null) win.addEventHandler(WindowEvent.WINDOW_HIDDEN, e -> timer.stop());
             });
