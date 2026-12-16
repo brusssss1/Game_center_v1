@@ -6,6 +6,6 @@ module com.gamecenter {
     opens com.gamecenter.menu to javafx.fxml;
     opens com.gamecenter.covua.ui to javafx.fxml;
     opens com.gamecenter.caro to javafx.fxml;
-    opens com.gamecenter.daythung to javafx.fxml;
+    opens com.gamecenter.cotuong to javafx.fxml;
     exports com.gamecenter;
 }

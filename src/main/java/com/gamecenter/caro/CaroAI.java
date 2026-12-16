@@ -101,15 +101,17 @@ public class CaroAI {
         return new int[]{pos / W - 4, pos % W - 4};
     }
 
+    // Mức Dễ: một nửa số lần đi ngẫu nhiên gần quân, còn lại chọn ngẫu nhiên trong 3 nước tốt nhất
     private int easyMove(int[] area) {
         if (rng.nextDouble() < 0.5) return area[rng.nextInt(area.length)];
         int[] sorted = sortByScore(area, me);
         return sorted[rng.nextInt(Math.min(3, sorted.length))];
     }
 
+    // Mức Vừa/Khó: lần lượt thử các bước theo thứ tự ở chú thích đầu file
     private int strongMove(int[] area, Cfg cfg) {
-        for (int p : area) if (makesFive(p, me)) return p;
-        for (int p : area) if (makesFive(p, opp)) return p;
+        for (int p : area) if (makesFive(p, me)) return p;              // đi là thắng ngay
+        for (int p : area) if (makesFive(p, opp)) return p;             // đối phương sắp thắng: chặn ngay
 
         begin(cfg.threatMs() / 3);
         if (vcf(me, cfg.vcfDepth(), 0)) return winMove;
@@ -249,6 +251,7 @@ public class CaroAI {
 
     // ---------- Alpha-beta ----------
 
+    // Tìm sâu dần (2, 3, 4... nước) tới khi hết giờ; trả về nước tốt nhất của độ sâu đã tìm xong
     private int alphaBeta(int[] roots, Cfg cfg) {
         if (roots.length == 1) return roots[0];
         begin(cfg.searchMs());
@@ -395,11 +398,13 @@ public class CaroAI {
         return sum;
     }
 
+    // Đặt quân vào pos có thành 5 không
     private boolean makesFive(int pos, int side) {
         for (int di = 0; di < 4; di++) if (shape(pos, di, side) == FIVE) return true;
         return false;
     }
 
+    // Đặt quân vào pos có thành tứ (4 quân, thêm 1 là thắng) không
     private boolean isFour(int pos, int side) {
         for (int di = 0; di < 4; di++) if (shape(pos, di, side) >= FOUR) return true;
         return false;
@@ -416,6 +421,7 @@ public class CaroAI {
         return first < 0 ? NO_MOVES : new int[]{first};
     }
 
+    // Mọi nước tạo thành tứ của side
     private int[] fourMoves(int side) {
         int[] area = area(), res = new int[area.length];
         int n = 0;
@@ -439,12 +445,14 @@ public class CaroAI {
         return topK(Arrays.copyOf(res, n), Arrays.copyOf(score, n), MAX_THREATS);
     }
 
+    // Xếp các ô theo điểm tấn công + phòng thủ, cao trước
     private int[] sortByScore(int[] area, int side) {
         int[] score = new int[area.length];
         for (int i = 0; i < area.length; i++) score[i] = moveValue(area[i], side) + moveValue(area[i], 3 - side);
         return topK(area, score, area.length);
     }
 
+    // Lấy k ô có điểm cao nhất (sắp xếp chọn một phần)
     private static int[] topK(int[] area, int[] score, int k) {
         int n = area.length;
         k = Math.min(k, n);
@@ -460,6 +468,7 @@ public class CaroAI {
 
     // ---------- Bàn cờ & ngân sách thời gian ----------
 
+    // Các ô trống ở gần quân đã đặt (bán kính 2): chỉ xét những ô này cho nhanh
     private int[] area() {
         int[] res = new int[ALL.length];
         int n = 0;
@@ -467,6 +476,7 @@ public class CaroAI {
         return Arrays.copyOf(res, n);
     }
 
+    // Đặt / gỡ quân trong bàn nội bộ của AI, cập nhật mã băm, vùng lân cận và hình cờ xung quanh
     private void put(int pos, int side) {
         cell[pos] = side;
         hash ^= ZOBRIST[pos][side];
@@ -481,12 +491,14 @@ public class CaroAI {
         refreshAround(pos);
     }
 
+    // Bắt đầu tính giờ cho một lượt tìm kiếm
     private void begin(long ms) {
         nodes = 0;
         stopped = false;
         deadline = System.nanoTime() + ms * 1_000_000L;
     }
 
+    // Hết giờ hoặc bị hủy thì dừng (cứ 64 nút mới xem đồng hồ một lần cho đỡ tốn)
     private boolean stop() {
         if ((++nodes & 63) == 0 && (cancelled || System.nanoTime() > deadline)) stopped = true;
         return stopped;
@@ -525,6 +537,7 @@ public class CaroAI {
         return best;
     }
 
+    // Phân loại hình của 9 ô trên một đường: năm, tứ mở, tứ, ba mở, ba, hai mở, hai, một
     private static int classify(int[] line) {
         if (five(line)) return FIVE;
         int f = fivePts(line);
