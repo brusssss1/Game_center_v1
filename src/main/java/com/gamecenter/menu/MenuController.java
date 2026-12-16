@@ -25,7 +25,7 @@ import javafx.util.Duration;
  * chơi.
  */
 public class MenuController {
-    private static final int CARO = 0, FLAPPY = 1, CHESS = 2, CO_TUONG = 4;
+    private static final int CARO = 0, FLAPPY = 1, CHESS = 2, SNAKE = 3, CO_TUONG = 4;
 
     @FXML
     private StackPane card0, card1, card2, card3, card4;
@@ -132,6 +132,8 @@ public class MenuController {
             openWindow("/com/gamecenter/covua/banco.fxml", "Cờ vua", 600, 600);
         } else if (index == FLAPPY) {
             openWindow("/com/gamecenter/flappybird/flappybird.fxml", "Flappy Bird", 400, 600);
+        } else if (index == SNAKE) {
+            openWindow("/com/gamecenter/snake/snake.fxml", "Rắn săn mồi",  Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
         } else {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText(names[index]);

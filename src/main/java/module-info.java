@@ -9,5 +9,6 @@ module com.gamecenter {
     opens com.gamecenter.caro to javafx.fxml;
     opens com.gamecenter.cotuong to javafx.fxml;
     opens com.gamecenter.flappybird.tuongtac to javafx.fxml;
+    opens com.gamecenter.snake to javafx.fxml;
     exports com.gamecenter;
 }
