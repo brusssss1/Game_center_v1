@@ -45,7 +45,6 @@ public class BoardController {
     private final StackPane[][] cells = new StackPane[8][8]; // theo toạ độ hiển thị
     private final Game game = new Game();
     private final choivoimay ai = new choivoimay();
-    private final claudeplayer claude = new claudeplayer(); //claude
     private final geminiplayer gemini = new geminiplayer(); //gemini
     private final Map<String, Image> imageCache = new HashMap<>();
 
@@ -56,7 +55,7 @@ public class BoardController {
 
     @FXML
     private void initialize() {
-        comboMode.getItems().addAll("Chơi 2 người", "Chơi với máy","chơi vơ claude","chơi với gemini");
+        comboMode.getItems().addAll("Chơi 2 người", "Chơi với máy", "Chơi với Gemini");
         comboMode.getSelectionModel().select(0);
         comboSide.getItems().addAll("Bên trắng", "Bên đen");
         comboSide.getSelectionModel().select(0);
@@ -207,53 +206,19 @@ public class BoardController {
         t.setDaemon(true);
         t.start();
     }*/
-    /*private void maybeAiMove() {
-        if (game.isOver() || game.getMode() != Game.Mode.VS_COMPUTER
-                || game.getTurn() == game.getHumanSide()) return;
-
-        setThinking(true);
-        final boolean useClaude = comboMode.getSelectionModel().getSelectedIndex() == 2;
-        Side aiSide = game.getTurn();
-        Board snapshot = game.getBoard().copy();
-
-        Task<Move> task = new Task<Move>() {
-            @Override
-            protected Move call() {
-                if (useClaude) return claude.chooseMove(snapshot, aiSide, ai);
-                return ai.chooseMove(snapshot, aiSide);
-            }
-        };
-        task.setOnSucceeded(e -> {
-            setThinking(false);
-            Move m = task.getValue();
-            if (m != null) game.move(m.from(), m.to());
-            refresh();
-            if (useClaude && claude.getLastNote() != null && !game.isOver()) {
-                lblTurn.setText(lblTurn.getText() + "  [" + claude.getLastNote() + "]");
-            }
-        });
-        task.setOnFailed(e -> {
-            setThinking(false);
-            refresh();
-        });
-        Thread t = new Thread(task);
-        t.setDaemon(true);
-        t.start();
-    }*/
     private void maybeAiMove() {
         if (game.isOver() || game.getMode() != Game.Mode.VS_COMPUTER
                 || game.getTurn() == game.getHumanSide()) return;
 
         setThinking(true);
-        final int engine = comboMode.getSelectionModel().getSelectedIndex(); // 1 máy, 2 Claude, 3 Gemini
+        final int engine = comboMode.getSelectionModel().getSelectedIndex(); // 1 máy (minimax), 2 Gemini
         Side aiSide = game.getTurn();
         Board snapshot = game.getBoard().copy();
 
         Task<Move> task = new Task<Move>() {
             @Override
             protected Move call() {
-                if (engine == 2) return claude.chooseMove(snapshot, aiSide, ai);
-                if (engine == 3) return gemini.chooseMove(snapshot, aiSide, ai);
+                if (engine == 2) return gemini.chooseMove(snapshot, aiSide, ai);
                 return ai.chooseMove(snapshot, aiSide);
             }
         };
@@ -262,8 +227,7 @@ public class BoardController {
             Move m = task.getValue();
             if (m != null) game.move(m.from(), m.to());
             refresh();
-            String note = (engine == 2) ? claude.getLastNote()
-                    : (engine == 3) ? gemini.getLastNote() : null;
+            String note = (engine == 2) ? gemini.getLastNote() : null;
             if (note != null && !game.isOver()) {
                 lblTurn.setText(lblTurn.getText() + "  [" + note + "]");
             }

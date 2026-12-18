@@ -72,7 +72,7 @@ public class SnakeController {
     private final Deque<int[]> snake = new ArrayDeque<>();
     private final DiChuyen move = new DiChuyen();
     private final AnTrung egg = new AnTrung();
-    private final Name player = new Name();
+    private Name player;
 
     private Diem score;
     private Bxh board;
@@ -85,7 +85,6 @@ public class SnakeController {
     private Image headImg, bodyImg, tailImg, eggImg;
     private Image cornerImg;
     private double cell;
-    private int diemCaoNhat = 0;
     private boolean tamDung = false;
 
     // Thành phần thông báo trên bàn cờ
@@ -100,7 +99,8 @@ public class SnakeController {
         eggImg = load(IMG_EGG);
 
         score = new Diem(diemLabel);
-        board = new Bxh(bxhBox);
+        board = new Bxh(bxhBox);                                        // nạp bảng xếp hạng đã lưu trong data/snake_bxh.txt
+        player = new Name(board.soNguoiChoiLonNhat());
         level = new DoKho(dokhoBox);
         starter = new BatDau(batdauButton, this::startGame);
 
@@ -256,10 +256,6 @@ public class SnakeController {
     }
 
     private void hienThongBaoGameOver(String tenNguoiChoi, int diemDatDuoc) {
-        if (diemDatDuoc > diemCaoNhat) {
-            diemCaoNhat = diemDatDuoc;
-        }
-
         VBox card = taoKhungThe();
 
         Label title = new Label("GAME OVER");
@@ -275,7 +271,7 @@ public class SnakeController {
                         "-fx-background-radius: 12;"
         );
 
-        Label bestLbl = new Label("Kỷ lục: " + diemCaoNhat + " điểm");
+        Label bestLbl = new Label("Kỷ lục: " + board.caoNhat() + " điểm");   // kỷ lục lấy từ bảng xếp hạng đã lưu
         bestLbl.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12.5px;");
 
         Label replayHint = new Label("↓  Nhấn nút \"Bắt đầu\" ở dưới để chơi lại");
