@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Bảng xếp hạng top 5, lưu ra file để tắt game mở lại vẫn còn (giống điểm cao của Flappy Bird). */
+/** Bảng xếp hạng top 5, lưu ra data/snake_bxh.txt để tắt game mở lại vẫn còn (kỷ lục lưu riêng ở KyLuc). */
 public final class Bxh {
 
     public static final int MAX = 5;
@@ -43,6 +43,7 @@ public final class Bxh {
     public Bxh(VBox box) {
         this.box = box;
         entries.addAll(doc(FILE));                                     // nạp bảng xếp hạng đã lưu
+        if (!Files.exists(FILE)) ghi(FILE, entries);                    // chưa có file thì tạo sẵn (rỗng)
         render();
     }
 
@@ -54,11 +55,6 @@ public final class Bxh {
         }
         ghi(FILE, entries);                                             // lưu ngay sau mỗi ván
         render();
-    }
-
-    /** Điểm cao nhất từng đạt (kỷ lục), 0 nếu chưa có ai chơi. */
-    public int caoNhat() {
-        return entries.isEmpty() ? 0 : entries.get(0).diemSo();
     }
 
     /** Số lớn nhất trong các tên "Player N" đang có trên bảng, để người chơi mới đặt tên tiếp theo không bị trùng. */

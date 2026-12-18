@@ -27,4 +27,16 @@ class BxhTest {
         List<Bxh.Entry> fixed = Bxh.doc(file);
         assertEquals(List.of("C", "E", "G", "F", "D"), fixed.stream().map(Bxh.Entry::ten).toList());
     }
+
+    @Test
+    void kyLucChiLuuDiemCaoNhatVaMoLaiVanCon(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("data/highscore_ran.txt");
+        KyLuc k = new KyLuc(file);
+        assertEquals("0", Files.readString(file), "mở game lần đầu đã tạo sẵn file");
+
+        k.capNhat(12);
+        k.capNhat(5);                                                   // thấp hơn kỷ lục thì không ghi đè
+        assertEquals("12", Files.readString(file));
+        assertEquals(12, new KyLuc(file).get(), "mở lại game vẫn còn kỷ lục");
+    }
 }
