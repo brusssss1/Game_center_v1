@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:controller="com.gamecenter.chess.ui.ChessController" prefHeight="600.0" prefWidth="600.0"
+            style="-fx-background-color: #0d47a1; -fx-border-color: #000000;"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <Label fx:id="lblTurn" alignment="CENTER" prefHeight="63.0" prefWidth="598.0" textAlignment="CENTER" textFill="WHITE">
+         <font><Font size="24.0" /></font>
+      </Label>
+   </top>
+   <center>
+      <!-- 64 ô cờ do ChessController.buildBoard() tạo -->
+      <GridPane fx:id="boardGrid" maxHeight="480.0" maxWidth="480.0" style="-fx-border-color: #000000;" />
+   </center>
+   <bottom>
+      <Pane prefHeight="47.0" prefWidth="598.0" style="-fx-border-color: #000000;">
+         <Button fx:id="btnNew" layoutX="226.0" layoutY="12.0" text="Ván mới" />
+         <Button fx:id="btnUndo" layoutX="300.0" layoutY="12.0" text="Quay lại" />
+      </Pane>
+   </bottom>
+   <right>
+      <Pane prefHeight="489.0" prefWidth="118.0" style="-fx-border-color: #000000;">
+         <ComboBox fx:id="comboMode" layoutX="3.0" layoutY="2.0" prefHeight="25.0" prefWidth="112.0" promptText="Chế độ" />
+         <Label fx:id="lblSide" layoutX="4.0" layoutY="40.0" text="Chọn phe:" textFill="WHITE" />
+         <ComboBox fx:id="comboSide" layoutX="3.0" layoutY="60.0" prefHeight="25.0" prefWidth="111.0" promptText="Chọn phe" />
+         <Label fx:id="lblBlack" layoutX="2.0" layoutY="106.0" prefHeight="107.0" prefWidth="115.0" textFill="WHITE" wrapText="true" />
+         <Label fx:id="lblWhite" layoutX="2.0" layoutY="259.0" prefHeight="107.0" prefWidth="115.0" textFill="WHITE" wrapText="true" />
+         <Button fx:id="btnResign" layoutX="25.0" layoutY="431.0" text="Đầu hàng" />
+      </Pane>
+   </right>
+</BorderPane>
