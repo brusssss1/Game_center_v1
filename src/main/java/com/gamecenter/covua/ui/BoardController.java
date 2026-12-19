@@ -11,7 +11,6 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 //import javafx.geometry.Pos;
 import javafx.scene.Node;
-import java.io.File;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -321,24 +320,12 @@ public class BoardController {
         return l;
     }
 
-    /*private Image loadImage(String name) {
-        if (imageCache.containsKey(name)) return imageCache.get(name);
-        Image img = null;
-        var url = getClass().getResource("/images/" + name + ".png");
-        if (url != null) img = new Image(url.toExternalForm());
-        imageCache.put(name, img);
-        return img;
-    }*/
+    /** Nạp ảnh quân cờ (vd "den_xe") từ resources/com/gamecenter/covua/; không có ảnh thì trả null để dùng ký tự Unicode. */
     private Image loadImage(String name) {
         if (imageCache.containsKey(name)) return imageCache.get(name);
         Image img = null;
-        File f = new File("images/" + name + ".png");   // thư mục images ở gốc project
-        if (f.exists()) {
-            img = new Image(f.toURI().toString());
-        } else {
-            var url = getClass().getResource("/images/" + name + ".png");
-            if (url != null) img = new Image(url.toExternalForm());
-        }
+        var url = getClass().getResource("/com/gamecenter/covua/" + name + ".png");
+        if (url != null) img = new Image(url.toExternalForm());
         imageCache.put(name, img);
         return img;
     }
