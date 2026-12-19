@@ -172,6 +172,7 @@
                     spacing="15"
                     maxWidth="205"
                     minHeight="240"
+                    translateY="60"
                     visible="false"
                     managed="false"
                     style="-fx-background-color: #DCE9F0;
