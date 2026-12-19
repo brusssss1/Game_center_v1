@@ -131,7 +131,7 @@ public class MenuController {
         } else if (index == CHESS) {
             openWindow("/com/gamecenter/covua/banco.fxml", "Cờ vua", 600, 600);
         } else if (index == FLAPPY) {
-            openWindow("/com/gamecenter/flappybird/flappybird.fxml", "Flappy Bird", 400, 600);
+            openWindow("/com/gamecenter/flappybird/flappybird.fxml", "Flappy Bird", 663, 640);
         } else if (index == SNAKE) {
             openWindow("/com/gamecenter/snake/snake.fxml", "Rắn săn mồi",  Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
         } else {

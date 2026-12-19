@@ -45,7 +45,11 @@ public final class GameConfig {
     public static final int INITIAL_SCORE = 0;
 
     // Lưu trữ
+<<<<<<< HEAD
     public static final String HIGH_SCORE_FILE = "data/highscore.txt";
+=======
+    public static final String HIGH_SCORE_FILE = "data/highscore_flappybird.txt";
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
     private GameConfig() {
     }

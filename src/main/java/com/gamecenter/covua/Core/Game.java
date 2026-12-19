@@ -8,12 +8,18 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class Game {
+<<<<<<< HEAD
     public enum Mode {
         TWO_PLAYERS, VS_COMPUTER
     }
 
     private record Snapshot(Board board, Side turn, int whiteMoves, int blackMoves) {
     }
+=======
+    public enum Mode { TWO_PLAYERS, VS_COMPUTER }
+
+    private record Snapshot(Board board, Side turn, int whiteMoves, int blackMoves) { }
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
     private Board board = new Board();
     private Side turn = Side.WHITE;
@@ -64,15 +70,22 @@ public class Game {
     }*/
     /** Đi quân, tốt phong thành hậu. */
     public boolean move(Pos from, Pos to) {
+<<<<<<< HEAD
 
         return move(from, to, "hau");
     }
+=======
+        return move(from, to, "hau");
+    }
+
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
     /** Đi quân; promotionName là quân được phong nếu tốt đến cuối bàn. */
     public boolean move(Pos from, Pos to, String promotionName) {
         if (over) return false;
         Piece p = board.get(from);
         if (p == null || p.getSide() != turn) return false;
         if (!Rules.legalMoves(board, from).contains(to)) return false;
+<<<<<<< HEAD
         history.push(new Snapshot(board.copy(), turn, whiteMoves, blackMoves));
         board.applyMove(from, to, promotionName);   // <-- dòng thay đổi
         if (turn == Side.WHITE) whiteMoves++; else blackMoves++;
@@ -83,11 +96,29 @@ public class Game {
                 endGame("Chiếu hết! " + mover.label() + " thắng.", mover);
             }
             else {
+=======
+
+        history.push(new Snapshot(board.copy(), turn, whiteMoves, blackMoves));
+        board.applyMove(from, to, promotionName);   // <-- dòng thay đổi
+        if (turn == Side.WHITE) whiteMoves++; else blackMoves++;
+
+        Side mover = turn;
+        turn = turn.opposite();
+
+        if (!Rules.hasLegalMove(board, turn)) {
+            if (board.isInCheck(turn)) {
+                endGame("Chiếu hết! " + mover.label() + " thắng.", mover);
+            } else {
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
                 endGame("Hòa! Hết nước đi hợp lệ.", null);
             }
         }
         return true;
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
     public boolean undo() {
         if (history.isEmpty()) return false;
         restore(history.pop());
@@ -114,6 +145,7 @@ public class Game {
         this.winner = winner;
     }
 
+<<<<<<< HEAD
     public boolean isCheck() {
         return !over && board.isInCheck(turn);
     }
@@ -148,4 +180,18 @@ public class Game {
     public Side getWinner() {
         return winner;
     }
+=======
+    public boolean isCheck() { return !over && board.isInCheck(turn); }
+    public boolean canUndo() { return !history.isEmpty(); }
+
+    public Board getBoard() { return board; }
+    public Side getTurn() { return turn; }
+    public int getWhiteMoves() { return whiteMoves; }
+    public int getBlackMoves() { return blackMoves; }
+    public Mode getMode() { return mode; }
+    public Side getHumanSide() { return humanSide; }
+    public boolean isOver() { return over; }
+    public String getEndMessage() { return endMessage; }
+    public Side getWinner() { return winner; }
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 }

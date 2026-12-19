@@ -9,7 +9,10 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+<<<<<<< HEAD
 import javafx.scene.text.Font;
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
 import java.util.List;
 
@@ -28,18 +31,28 @@ public class GameRenderer {
     public void draw(
             Bird bird,
             List<Pipe> pipes,
+<<<<<<< HEAD
             int score,
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
             double animationTime
     ) {
         drawSky();
         drawPipes(pipes);
         drawBird(bird, animationTime);
         drawGround(animationTime);
+<<<<<<< HEAD
         drawScore(score);
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
     }
 
     private void drawSky() {
         gc.setFill(Color.web("#70C5CE"));
+<<<<<<< HEAD
+=======
+
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
         gc.fillRect(
                 0,
                 0,
@@ -78,7 +91,10 @@ public class GameRenderer {
         }
     }
 
+<<<<<<< HEAD
     // Vẽ ống cống, giữ nguyên kích thước miệng.
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
     private void drawPipe(
             Image image,
             double x,
@@ -96,14 +112,20 @@ public class GameRenderer {
         double imgW = image.getWidth();
         double imgH = image.getHeight();
 
+<<<<<<< HEAD
         // Tỷ lệ miệng theo kích thước ảnh gốc.
         // Ống trên: miệng ở cuối ảnh.
         // Ống dưới: miệng ở đầu ảnh.
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
         double capSourceHeight = isTopPipe
                 ? imgH * 0.288
                 : imgH * 0.325;
 
+<<<<<<< HEAD
         // Chiều cao miệng hiển thị đồng nhất.
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
         double capHeight = Math.min(
                 height,
                 GameConfig.PIPE_CAP_HEIGHT
@@ -114,8 +136,11 @@ public class GameRenderer {
 
         if (isTopPipe) {
 
+<<<<<<< HEAD
             // Ống trên: thân phía trên, miệng phía dưới.
 
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
             if (bodyHeight > 0) {
                 gc.drawImage(
                         image,
@@ -136,8 +161,11 @@ public class GameRenderer {
 
         } else {
 
+<<<<<<< HEAD
             // Ống dưới: miệng phía trên, thân phía dưới.
 
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
             gc.drawImage(
                     image,
                     0, 0,
@@ -181,13 +209,23 @@ public class GameRenderer {
         Image ground = AssetManager.GROUND;
 
         if (ground == null || ground.isError()) {
+<<<<<<< HEAD
             gc.setFill(Color.web("#DED895"));
+=======
+
+            gc.setFill(Color.web("#DED895"));
+
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
             gc.fillRect(
                     0,
                     GameConfig.PLAY_HEIGHT,
                     GameConfig.WIDTH,
                     GameConfig.GROUND_HEIGHT
             );
+<<<<<<< HEAD
+=======
+
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
             return;
         }
 
@@ -216,6 +254,7 @@ public class GameRenderer {
                 groundHeight
         );
     }
+<<<<<<< HEAD
 
     private void drawScore(int score) {
 
@@ -228,4 +267,6 @@ public class GameRenderer {
                 70
         );
     }
+=======
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 }

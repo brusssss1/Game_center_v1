@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Game Center
+=======
+# Ứng dụng tổng hợp game (Game Center)
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
 Ứng dụng JavaFX gom nhiều mini game. Hiện có **Cờ caro**, **Cờ vua** và **Cờ tướng**.
 
@@ -14,7 +18,11 @@ mvnw.cmd clean javafx:run      (Windows, cmd)
 
 Chạy test: `mvnw.cmd test`
 
+<<<<<<< HEAD
 Chơi với Claude / Gemini cần đặt biến môi trường `ANTHROPIC_API_KEY` / `GEMINI_API_KEY`;
+=======
+Chơi với Gemini cần đặt biến môi trường `GEMINI_API_KEY`;
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 thiếu key hoặc lỗi mạng thì máy (minimax) tự đi thay.
 
 ## Cấu trúc
@@ -36,7 +44,11 @@ src/main/java/com/gamecenter/
 │   ├── ai/CoTuongAI          máy: alpha-beta + tìm kiếm tĩnh, 3 mức Dễ / Vừa / Khó
 │   └── CoTuongController     giao diện: quân gỗ chữ Hán, bấm chọn quân, chấm gợi ý, quân bị ăn, máy nghĩ ở luồng riêng
 └── covua/                    cờ vua
+<<<<<<< HEAD
     ├── Core/                 Board, Game, Rules, Move, Pos, Side, Promotion, choivoimay (máy), claudeplayer, geminiplayer
+=======
+    ├── Core/                 Board, Game, Rules, Move, Pos, Side, Promotion, choivoimay (máy), geminiplayer
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
     ├── quanco/               Piece, SilidingPiece, vua, hau, xe, tuong, ma, tot
     └── ui/BoardController
 
@@ -57,7 +69,11 @@ FXML trong `resources/com/gamecenter/<tengame>/`, rồi mở nó trong `MenuCont
 - Phím tắt: `Ctrl+Z` đi lại (chơi với máy thì lùi về lượt của bạn), `F2` ván mới.
 - Đổi chế độ hoặc người đi trước sẽ bắt đầu ván mới; đổi độ khó có hiệu lực từ nước tiếp theo của máy.
 
+<<<<<<< HEAD
 | FirstJavaFX (cũ) | game-center-v1 |
+=======
+| FirstJavaFX (cũ) | ung-dung-tong-hop-game |
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 |---|---|
 | `Main` | bỏ, mở từ thẻ "CỜ CARO" trong menu |
 | `CaroBoard` | `caro/CaroBoard` (+ `remove`, `winLine`) |

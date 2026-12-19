@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="600.0" style="-fx-background-color: #0d47a1; -fx-border-color: #000000;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamecenter.covua.ui.BoardController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="600.0" style="-fx-background-color: #0d47a1; -fx-border-color: #000000;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamecenter.covua.ui.BoardController">
    <top>
       <Label fx:id="lblTurn" alignment="CENTER" prefHeight="63.0" prefWidth="598.0" textAlignment="CENTER" textFill="WHITE" BorderPane.alignment="CENTER">
          <font>
@@ -47,7 +39,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_xe.png" />
+                        <Image url="@../../../../../../../images/den_xe.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -55,7 +47,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_ma.png" />
+                        <Image url="@../../../../../../../images/den_ma.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -63,7 +55,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tuong.png" />
+                        <Image url="@../../../../../../../images/den_tuong.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -71,7 +63,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_hau.png" />
+                        <Image url="@../../../../../../../images/den_hau.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -79,7 +71,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_vua.png" />
+                        <Image url="@../../../../../../../images/den_vua.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -87,7 +79,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tuong.png" />
+                        <Image url="@../../../../../../../images/den_tuong.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -95,7 +87,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_ma.png" />
+                        <Image url="@../../../../../../../images/den_ma.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -103,7 +95,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_xe.png" />
+                        <Image url="@../../../../../../../images/den_xe.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -111,7 +103,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -119,7 +111,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -127,7 +119,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -135,7 +127,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -143,7 +135,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -151,7 +143,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -159,7 +151,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -167,7 +159,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@den_tot.png" />
+                        <Image url="@../../../../../../../images/den_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -207,7 +199,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -215,7 +207,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_xe.png" />
+                        <Image url="@../../../../../../../images/trang_xe.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -223,7 +215,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -231,7 +223,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_ma.png" />
+                        <Image url="@../../../../../../../images/trang_ma.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -239,7 +231,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -247,7 +239,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tuong.png" />
+                        <Image url="@../../../../../../../images/trang_tuong.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -255,7 +247,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -263,7 +255,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_hau.png" />
+                        <Image url="@../../../../../../../images/trang_hau.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -271,7 +263,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -279,7 +271,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_vua.png" />
+                        <Image url="@../../../../../../../images/trang_vua.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -287,7 +279,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -295,7 +287,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tuong.png" />
+                        <Image url="@../../../../../../../images/trang_tuong.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -303,7 +295,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -311,7 +303,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_tot.png" />
+                        <Image url="@../../../../../../../images/trang_tot.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -319,7 +311,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_ma.png" />
+                        <Image url="@../../../../../../../images/trang_ma.png" />
                      </image>
                   </ImageView>
                </children></StackPane>
@@ -327,7 +319,7 @@
                <children>
                   <ImageView fitHeight="71.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@trang_xe.png" />
+                        <Image url="@../../../../../../../images/trang_xe.png" />
                      </image>
                   </ImageView>
                </children></StackPane>

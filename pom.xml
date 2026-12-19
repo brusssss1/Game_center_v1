@@ -5,9 +5,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.gamecenter</groupId>
+<<<<<<< HEAD
     <artifactId>game-center</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>game-center</name>
+=======
+    <artifactId>ung-dung-tong-hop-game</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>ung-dung-tong-hop-game</name>
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

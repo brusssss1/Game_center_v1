@@ -13,8 +13,12 @@ public class Board {
         setup();
     }
 
+<<<<<<< HEAD
     private Board(boolean empty) {
     }
+=======
+    private Board(boolean empty) { }
+>>>>>>> dab8cacebfdaa578afd54017a8186e14f9d7949a
 
     public void setup() {
         for (int r = 0; r < 8; r++)

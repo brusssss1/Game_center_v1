@@ -9,6 +9,7 @@ import com.gamecenter.snake.ui.BatDau;
 import com.gamecenter.snake.ui.Bxh;
 import com.gamecenter.snake.ui.Diem;
 import com.gamecenter.snake.ui.DoKho;
+import com.gamecenter.snake.ui.KyLuc;
 import com.gamecenter.snake.ui.Name;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
@@ -72,7 +73,8 @@ public class SnakeController {
     private final Deque<int[]> snake = new ArrayDeque<>();
     private final DiChuyen move = new DiChuyen();
     private final AnTrung egg = new AnTrung();
-    private final Name player = new Name();
+    private Name player;
+    private final KyLuc kyLuc = new KyLuc(KyLuc.FILE);                 // kỷ lục cao nhất, lưu ở data/highscore_ran.txt
 
     private Diem score;
     private Bxh board;
@@ -85,7 +87,6 @@ public class SnakeController {
     private Image headImg, bodyImg, tailImg, eggImg;
     private Image cornerImg;
     private double cell;
-    private int diemCaoNhat = 0;
     private boolean tamDung = false;
 
     // Thành phần thông báo trên bàn cờ
@@ -100,7 +101,8 @@ public class SnakeController {
         eggImg = load(IMG_EGG);
 
         score = new Diem(diemLabel);
-        board = new Bxh(bxhBox);
+        board = new Bxh(bxhBox);                                        // nạp bảng xếp hạng đã lưu trong data/snake_bxh.txt
+        player = new Name(board.soNguoiChoiLonNhat());
         level = new DoKho(dokhoBox);
         starter = new BatDau(batdauButton, this::startGame);
 
@@ -203,7 +205,7 @@ public class SnakeController {
         Label title = new Label("SNAKE GAME");
         title.setStyle("-fx-text-fill: #4d8b14; -fx-font-size: 24px; -fx-font-weight: bold;");
 
-        Label startHint = new Label("↓  Nhấn nút \"Bắt đầu\" ở dưới để chơi");
+        Label startHint = new Label("Nhấn nút \"Bắt đầu\" ở dưới để chơi");
         startHint.setStyle(
                 "-fx-background-color: #ecfccb;" +
                         "-fx-text-fill: #3f6212;" +
@@ -224,7 +226,7 @@ public class SnakeController {
         Label title = new Label("TẠM DỪNG");
         title.setStyle("-fx-text-fill: #ea580c; -fx-font-size: 23px; -fx-font-weight: bold;");
 
-        Label resumeHint = new Label("↓  Nhấn \"Tiếp tục\" ở dưới để chơi tiếp");
+        Label resumeHint = new Label("Nhấn \"Tiếp tục\" ở dưới để chơi tiếp");
         resumeHint.setStyle(
                 "-fx-background-color: #e0f2fe;" +
                         "-fx-text-fill: #0369a1;" +
@@ -256,10 +258,6 @@ public class SnakeController {
     }
 
     private void hienThongBaoGameOver(String tenNguoiChoi, int diemDatDuoc) {
-        if (diemDatDuoc > diemCaoNhat) {
-            diemCaoNhat = diemDatDuoc;
-        }
-
         VBox card = taoKhungThe();
 
         Label title = new Label("GAME OVER");
@@ -275,10 +273,10 @@ public class SnakeController {
                         "-fx-background-radius: 12;"
         );
 
-        Label bestLbl = new Label("Kỷ lục: " + diemCaoNhat + " điểm");
+        Label bestLbl = new Label("Kỷ lục: " + kyLuc.get() + " điểm");   // kỷ lục đọc từ data/highscore_ran.txt
         bestLbl.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12.5px;");
 
-        Label replayHint = new Label("↓  Nhấn nút \"Bắt đầu\" ở dưới để chơi lại");
+        Label replayHint = new Label("Nhấn nút \"Bắt đầu\" ở dưới để chơi lại");
         replayHint.setStyle("-fx-text-fill: #4d8b14; -fx-font-size: 13px; -fx-font-weight: bold;");
 
         card.getChildren().addAll(title, scoreBadge, bestLbl, replayHint);
@@ -426,6 +424,7 @@ public class SnakeController {
         }
 
         board.them(player.current(), score.get());
+        kyLuc.capNhat(score.get());                                     // cao hơn kỷ lục cũ thì ghi lại file
         draw(true);
         hienThongBaoGameOver(player.current(), score.get());
     }
