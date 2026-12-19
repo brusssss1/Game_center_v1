@@ -9,7 +9,6 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 
 import java.util.List;
 
@@ -28,18 +27,17 @@ public class GameRenderer {
     public void draw(
             Bird bird,
             List<Pipe> pipes,
-            int score,
             double animationTime
     ) {
         drawSky();
         drawPipes(pipes);
         drawBird(bird, animationTime);
         drawGround(animationTime);
-        drawScore(score);
     }
 
     private void drawSky() {
         gc.setFill(Color.web("#70C5CE"));
+
         gc.fillRect(
                 0,
                 0,
@@ -78,7 +76,6 @@ public class GameRenderer {
         }
     }
 
-    // Vẽ ống cống, giữ nguyên kích thước miệng.
     private void drawPipe(
             Image image,
             double x,
@@ -96,14 +93,10 @@ public class GameRenderer {
         double imgW = image.getWidth();
         double imgH = image.getHeight();
 
-        // Tỷ lệ miệng theo kích thước ảnh gốc.
-        // Ống trên: miệng ở cuối ảnh.
-        // Ống dưới: miệng ở đầu ảnh.
         double capSourceHeight = isTopPipe
                 ? imgH * 0.288
                 : imgH * 0.325;
 
-        // Chiều cao miệng hiển thị đồng nhất.
         double capHeight = Math.min(
                 height,
                 GameConfig.PIPE_CAP_HEIGHT
@@ -113,8 +106,6 @@ public class GameRenderer {
         double bodyHeight = height - capHeight;
 
         if (isTopPipe) {
-
-            // Ống trên: thân phía trên, miệng phía dưới.
 
             if (bodyHeight > 0) {
                 gc.drawImage(
@@ -135,8 +126,6 @@ public class GameRenderer {
             );
 
         } else {
-
-            // Ống dưới: miệng phía trên, thân phía dưới.
 
             gc.drawImage(
                     image,
@@ -181,13 +170,16 @@ public class GameRenderer {
         Image ground = AssetManager.GROUND;
 
         if (ground == null || ground.isError()) {
+
             gc.setFill(Color.web("#DED895"));
+
             gc.fillRect(
                     0,
                     GameConfig.PLAY_HEIGHT,
                     GameConfig.WIDTH,
                     GameConfig.GROUND_HEIGHT
             );
+
             return;
         }
 
@@ -214,18 +206,6 @@ public class GameRenderer {
                 groundY,
                 groundWidth,
                 groundHeight
-        );
-    }
-
-    private void drawScore(int score) {
-
-        gc.setFont(Font.font("Arial", 40));
-        gc.setFill(Color.WHITE);
-
-        gc.fillText(
-                String.valueOf(score),
-                GameConfig.WIDTH / 2.0 - 10,
-                70
         );
     }
 }
